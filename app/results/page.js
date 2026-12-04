@@ -1,4 +1,4 @@
-import { ExternalLink, Info } from "lucide-react";
+import { ArrowRight, Info } from "lucide-react";
 
 import { StoreButton } from "@/components/store-button";
 import { T } from "@/components/t";
@@ -13,7 +13,7 @@ export const metadata = {
     "Links to the official result websites of every Matric board in Pakistan: Punjab, Federal, Sindh, KPK, Balochistan and AJK.",
 };
 
-// We only link to the boards' own sites. Results are behind each board's captcha
+// We only link to the boards' own sites, in the same tab so Back returns here. Results are behind each board's captcha
 // and contain students' personal details, so this site never fetches or stores them.
 export default function Results() {
   return (
@@ -23,8 +23,8 @@ export default function Results() {
       </h1>
       <p className="mx-auto mt-3 max-w-2xl text-center text-lg text-muted-foreground">
         <T
-          ur="اپنا بورڈ چنیں۔ ہم آپ کو بورڈ کی سرکاری ویب سائٹ پر بھیجیں گے، جہاں آپ اپنا رول نمبر درج کر کے نتیجہ دیکھ سکتے ہیں۔"
-          en="Pick your board. We will send you to the board's official website, where you enter your roll number to see your result."
+          ur="اپنا بورڈ چنیں۔ اسی ٹیب میں بورڈ کی سرکاری ویب سائٹ کھلے گی، جہاں آپ اپنا رول نمبر درج کر کے نتیجہ دیکھ سکتے ہیں۔ نتیجہ دیکھنے کے بعد واپس آنے کے لیے Back دبائیں۔"
+          en="Pick your board. Its official website opens in this tab, where you enter your roll number to see your result. Tap Back to come back here afterwards."
         />
       </p>
 
@@ -49,8 +49,6 @@ export default function Results() {
                 <a
                   key={board.url}
                   href={board.url}
-                  target="_blank"
-                  rel="noopener"
                   data-reveal
                   style={{ "--delay": `${(i % 3) * 70}ms` }}
                   className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-4 shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md"
@@ -63,7 +61,7 @@ export default function Results() {
                       {new URL(board.url).hostname.replace(/^www\./, "")}
                     </span>
                   </span>
-                  <ExternalLink className="size-5 shrink-0 text-muted-foreground transition group-hover:text-primary" />
+                  <ArrowRight className="size-5 shrink-0 text-muted-foreground transition group-hover:text-primary rtl:rotate-180" />
                 </a>
               ))}
             </div>

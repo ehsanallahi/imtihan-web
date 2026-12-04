@@ -10,6 +10,7 @@ const NAV = [
   { href: "/#features", ur: "خصوصیات", en: "Features" },
   { href: "/#boards", ur: "بورڈ", en: "Boards" },
   { href: "/#parents", ur: "والدین", en: "Parents" },
+  { href: "/results", ur: "نتائج", en: "Results" },
   { href: "/#faq", ur: "سوالات", en: "FAQ" },
 ];
 

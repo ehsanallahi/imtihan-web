@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { BookOpenCheck, CalendarCheck, Camera, Flame, Languages, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpenCheck, CalendarCheck, Camera, Flame, Languages, Layers, Megaphone, Sparkles } from "lucide-react";
 
 import { TiltStage } from "@/components/motion";
 import { StoreButton } from "@/components/store-button";
@@ -10,7 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { APP_IS_PUBLIC, BOARDS, SUPPORT_EMAIL } from "@/lib/site";
+import { APP_IS_PUBLIC, BOARDS, RESULT_SEASON, SUPPORT_EMAIL } from "@/lib/site";
 
 const FEATURES = [
   {
@@ -103,13 +103,31 @@ function SectionTitle({ ur, en }) {
 export default function Home() {
   return (
     <main>
+      {/* Result day banner, switched on in lib/site.js */}
+      {RESULT_SEASON && (
+        <Link
+          href="/results"
+          className="flex items-center justify-center gap-2 bg-amber-300 px-4 py-2.5 text-center font-semibold text-emerald-950 hover:bg-amber-200"
+        >
+          <Megaphone className="size-4 shrink-0" />
+          <T ur={RESULT_SEASON.ur} en={RESULT_SEASON.en} />
+          <ArrowRight className="size-4 shrink-0 rtl:rotate-180" />
+        </Link>
+      )}
+
       {/* Hero */}
       <section className="overflow-hidden bg-gradient-to-b from-emerald-950 to-emerald-800 text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
           <div>
-            <Badge className="h-auto border-emerald-400/40 bg-emerald-500/20 px-4 py-1 text-sm font-semibold text-emerald-100">
-              <T ur="پنجاب بورڈ، جماعت نہم دستیاب ہے" en="Punjab Board Class 9 is available" />
-            </Badge>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Badge className="h-auto border-emerald-400/40 bg-emerald-500/20 px-4 py-1 text-sm font-semibold text-emerald-100">
+                <T ur="پنجاب بورڈ، جماعت نہم دستیاب ہے" en="Punjab Board Class 9 is available" />
+              </Badge>
+              <Link href="/results" className="inline-flex items-center gap-1 text-sm font-semibold text-amber-200 hover:text-white">
+                <T ur="اپنا بورڈ کا نتیجہ دیکھیں" en="Check your board result" />
+                <ArrowRight className="size-4 rtl:rotate-180" />
+              </Link>
+            </div>
             <h1 className="mt-5 text-4xl font-extrabold md:text-5xl">
               <T ur="میٹرک کے امتحان کی تیاری، اب آسان" en="Matric exam prep, made simple" />
             </h1>

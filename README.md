@@ -18,6 +18,7 @@ npm run build    # writes the site to out/
 | `/privacy`, `/terms`, `/delete-account` | Legal pages, English and Urdu |
 | `/p/<code>`, `/parent` | Where the app's parent links land. Says the report is coming soon |
 | `/r/<partner-code>` | A partner's invite link: shows the code to enter in the app |
+| `/results` | Links to every board's official result website. We never fetch or store results |
 | `/testers` | How to join the closed test: Google Group, Play opt-in, install |
 | `/download` | Link for posters and QR codes |
 | `/upgrade` | Linked from the app's "ask a parent" message. Says the app is free |
@@ -29,7 +30,8 @@ npm run build    # writes the site to out/
 ## Things to change in one place
 
 `lib/site.js` holds the support email, the list of boards and which classes are live, and
-`APP_IS_PUBLIC`. While that is `false`, every download button invites people to `/testers`. Set it to `true`
+`RESULT_BOARDS` (the result-site links), `RESULT_SEASON` (set it to `{ en, ur }` on result day to show
+a banner above the home page linking to `/results`) and `APP_IS_PUBLIC`. While that is `false`, every download button invites people to `/testers`. Set it to `true`
 when the Play Store listing is public.
 
 ## Languages

@@ -10,6 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { classLabel, mcqData } from "@/lib/mcqs";
 import { APP_IS_PUBLIC, BOARDS, RESULT_BOARDS, RESULT_SEASON, SUPPORT_EMAIL } from "@/lib/site";
 
 const FEATURES = [
@@ -246,6 +247,41 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Free MCQs */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <SectionTitle ur="مفت MCQs، باب وار" en="Free MCQs, chapter by chapter" />
+        <p data-reveal className="mx-auto mt-3 max-w-2xl text-center text-lg text-muted-foreground">
+          <T
+            ur="پنجاب بورڈ کی جماعت نہم اور دہم کے ہر باب کے 10 سوال، جواب اور وضاحت کے ساتھ۔ کوئی سائن اَپ نہیں۔"
+            en="10 questions from every Punjab Board Class 9 and 10 chapter, with answers and explanations. No sign-up."
+          />
+        </p>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {mcqData().classes.map((c) => {
+            const label = classLabel(c);
+            return (
+              <Card key={c.slug} data-reveal className="rounded-3xl p-6 text-base shadow-sm">
+                <h3 className="text-xl font-bold text-emerald-900">
+                  <T ur={label.ur} en={label.en} />
+                </h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {c.subjects.map((s) => (
+                    <li key={s.slug}>
+                      <Link
+                        href={`/mcqs/${c.slug}/${s.slug}`}
+                        className="block rounded-full border border-border bg-secondary px-4 py-1.5 text-sm font-semibold text-secondary-foreground hover:border-primary hover:text-primary"
+                      >
+                        <T ur={s.title.ur} en={s.title.en} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            );
+          })}
         </div>
       </section>
 

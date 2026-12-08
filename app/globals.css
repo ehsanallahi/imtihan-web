@@ -287,3 +287,10 @@ html[data-js] [data-reveal][data-shown] {
     overflow-x: auto;
   }
 }
+
+/* KaTeX math in MCQ pages: always left-to-right, even inside Urdu text. */
+.katex {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 1.05em;
+}

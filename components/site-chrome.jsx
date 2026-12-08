@@ -10,6 +10,7 @@ const NAV = [
   { href: "/#features", ur: "خصوصیات", en: "Features" },
   { href: "/#boards", ur: "بورڈ", en: "Boards" },
   { href: "/#parents", ur: "والدین", en: "Parents" },
+  { href: "/mcqs", ur: "مفت MCQs", en: "Free MCQs" },
   { href: "/results", ur: "نتائج", en: "Results" },
   { href: "/#faq", ur: "سوالات", en: "FAQ" },
 ];
@@ -41,6 +42,8 @@ const FOOTER_LINKS = [
   { href: "/privacy", ur: "رازداری کی پالیسی", en: "Privacy" },
   { href: "/terms", ur: "استعمال کی شرائط", en: "Terms" },
   { href: "/delete-account", ur: "اکاؤنٹ حذف کریں", en: "Delete account" },
+  { href: "/mcqs", ur: "مفت MCQs", en: "Free MCQs" },
+  { href: "/results", ur: "نتائج", en: "Board results" },
   { href: "/contact", ur: "رابطہ", en: "Contact" },
 ];
 

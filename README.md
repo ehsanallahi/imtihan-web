@@ -18,6 +18,7 @@ npm run build    # writes the site to out/
 | `/privacy`, `/terms`, `/delete-account` | Legal pages, English and Urdu |
 | `/p/<code>`, `/parent` | Where the app's parent links land. Says the report is coming soon |
 | `/r/<partner-code>` | A partner's invite link: shows the code to enter in the app |
+| `/mcqs/…` | Free chapter-wise MCQs (10 per chapter) from the live Punjab pack, in `content/mcqs.json` |
 | `/results` | Links to every board's official result website. We never fetch or store results |
 | `/testers` | How to join the closed test: Google Group, Play opt-in, install |
 | `/download` | Link for posters and QR codes |
@@ -39,6 +40,18 @@ when the Play Store listing is public.
 English is the default, like the app. Every piece of text is written with `<T ur="…" en="…" />`, which puts both
 languages in the page; CSS hides the one not chosen, and the header button saves the choice.
 The legal pages always show both languages.
+
+## Free MCQ pages
+
+The questions come from the published Punjab content pack (the same world-readable file the app
+downloads). The build never reads Cloud Storage; refresh the copy after publishing a new pack:
+
+```bash
+npm run sync-mcqs   # rewrites content/mcqs.json; commit it to update the site
+```
+
+It takes 10 questions per chapter, spread across the chapter's topics, and skips chapters with fewer
+than 5. Re-running on the same pack picks the same questions.
 
 ## Legal text and screenshots
 

@@ -79,7 +79,7 @@ export default function Results() {
 
       <section data-reveal className="mt-12 rounded-3xl bg-emerald-900 px-6 py-10 text-center text-white">
         <h2 className="text-2xl font-extrabold">
-          <T ur="نہم کا نتیجہ آ گیا؟ اب دہم کی تیاری شروع کریں" en="Got your Class 9 result? Start preparing for Class 10" />
+          <T ur="نتیجہ آ گیا؟ اب اگلے امتحان کی تیاری شروع کریں" en="Got your result? Start preparing for the next exam" />
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-emerald-100">
           <T

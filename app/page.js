@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ArrowRight, BookOpenCheck, CalendarCheck, Camera, Flame, Languages, Layers, Megaphone, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpenCheck, CalendarCheck, Camera, Flame, GraduationCap, Languages, Layers, Megaphone, Sparkles } from "lucide-react";
 
 import { TiltStage } from "@/components/motion";
 import { StoreButton } from "@/components/store-button";
@@ -10,7 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { APP_IS_PUBLIC, BOARDS, RESULT_SEASON, SUPPORT_EMAIL } from "@/lib/site";
+import { APP_IS_PUBLIC, BOARDS, RESULT_BOARDS, RESULT_SEASON, SUPPORT_EMAIL } from "@/lib/site";
 
 const FEATURES = [
   {
@@ -75,12 +75,16 @@ const FAQ = [
     en: ["Is Imtihan free?", "Yes. The app is free during launch and does not ask for payment. The AI tutor has daily limits: 5 questions and 3 scans."],
   },
   {
-    ur: ["کون سے بورڈ اور جماعتیں دستیاب ہیں؟", "ابھی پنجاب بورڈ کی جماعت نہم دستیاب ہے۔ باقی بورڈ اور جماعت دہم پر کام جاری ہے۔"],
-    en: ["Which boards and classes are available?", "Punjab Board Class 9 is available now. Other boards and Class 10 are being added."],
+    ur: ["کون سے بورڈ اور جماعتیں دستیاب ہیں؟", "پنجاب بورڈ کی جماعت نہم اور دہم دونوں دستیاب ہیں۔ باقی بورڈز پر کام جاری ہے۔"],
+    en: ["Which boards and classes are available?", "Punjab Board Class 9 and Class 10 are both available. Other boards are being added."],
   },
   {
     ur: ["ایپ کہاں سے ملے گی؟", APP_IS_PUBLIC ? "ایپ Google Play پر دستیاب ہے۔" : "ایپ ابھی آزمائش کے مرحلے میں ہے اور جلد Google Play پر سب کے لیے آ رہی ہے۔ تب تک آپ ابتدائی ٹیسٹر بن کر اسے آزما سکتے ہیں۔"],
     en: ["Where do I get the app?", APP_IS_PUBLIC ? "The app is on Google Play." : "The app is being tested and is coming to Google Play for everyone soon. Until then you can try it as an early tester."],
+  },
+  {
+    ur: ["میں اپنا بورڈ کا نتیجہ کہاں دیکھوں؟", "ہمارے نتائج کے صفحے پر اپنا بورڈ چنیں۔ اسی ٹیب میں بورڈ کی سرکاری ویب سائٹ کھلے گی، جہاں آپ رول نمبر سے نتیجہ دیکھ سکتے ہیں۔"],
+    en: ["Where can I check my board result?", "Pick your board on our results page. Its official website opens in the same tab, where you enter your roll number to see your result."],
   },
   {
     ur: ["کیا یہ iPhone پر چلتی ہے؟", "ابھی ایپ صرف Android کے لیے ہے۔"],
@@ -121,7 +125,7 @@ export default function Home() {
           <div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Badge className="h-auto border-emerald-400/40 bg-emerald-500/20 px-4 py-1 text-sm font-semibold text-emerald-100">
-                <T ur="پنجاب بورڈ، جماعت نہم دستیاب ہے" en="Punjab Board Class 9 is available" />
+                <T ur="پنجاب بورڈ: جماعت نہم اور دہم دستیاب" en="Punjab Board Class 9 and 10 are available" />
               </Badge>
               <Link href="/results" className="inline-flex items-center gap-1 text-sm font-semibold text-amber-200 hover:text-white">
                 <T ur="اپنا بورڈ کا نتیجہ دیکھیں" en="Check your board result" />
@@ -285,6 +289,61 @@ export default function Home() {
             en="Is your board not ready yet? Pick it in the app and ask to be told when its questions are ready."
           />
         </p>
+      </section>
+
+      {/* Board results */}
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <div
+          data-reveal
+          className="grid items-center gap-8 rounded-3xl bg-gradient-to-br from-emerald-900 to-emerald-700 p-8 text-white shadow-lg md:grid-cols-[1.2fr_1fr] md:p-12"
+        >
+          <div>
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-white/15">
+              <GraduationCap className="size-6" />
+            </span>
+            <h2 className="mt-5 text-3xl font-extrabold">
+              <T ur="اپنا بورڈ کا نتیجہ دیکھیں" en="Check your board result" />
+            </h2>
+            <p className="mt-3 text-lg text-emerald-100">
+              <T
+                ur="پاکستان کے ہر میٹرک بورڈ کی سرکاری نتیجہ ویب سائٹ ایک جگہ۔ اپنا بورڈ چنیں اور رول نمبر سے نتیجہ دیکھیں۔"
+                en="Every Matric board's official result website in one place. Pick your board and check your result with your roll number."
+              />
+            </p>
+            <Link
+              href="/results"
+              className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-base font-bold text-emerald-900 hover:bg-emerald-50"
+            >
+              <T ur="نتیجہ دیکھیں" en="Check your result" />
+              <ArrowRight className="size-4 rtl:rotate-180" />
+            </Link>
+          </div>
+          <ul className="flex flex-wrap gap-2">
+            {RESULT_BOARDS.flatMap((g) => g.boards)
+              .slice(0, 9)
+              .map((b) => (
+                <li key={b.url}>
+                  <Link
+                    href="/results"
+                    className="block rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-semibold hover:bg-white/20"
+                  >
+                    <T ur={b.ur} en={b.en} />
+                  </Link>
+                </li>
+              ))}
+            <li>
+              <Link
+                href="/results"
+                className="block rounded-full border border-white/25 px-4 py-1.5 text-sm font-semibold text-emerald-100 hover:bg-white/10"
+              >
+                <T
+                  ur={`+ ${RESULT_BOARDS.flatMap((g) => g.boards).length - 9} مزید بورڈ`}
+                  en={`+ ${RESULT_BOARDS.flatMap((g) => g.boards).length - 9} more boards`}
+                />
+              </Link>
+            </li>
+          </ul>
+        </div>
       </section>
 
       {/* Parents and partners */}

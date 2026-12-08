@@ -78,8 +78,8 @@ export default function Testers() {
       <ul className="mt-8 list-disc space-y-1 ps-6 text-muted-foreground">
         <li>
           <T
-            ur="ابھی صرف پنجاب بورڈ کی جماعت نہم کے سوالات دستیاب ہیں۔"
-            en="Only Punjab Board Class 9 has questions so far."
+            ur="ابھی پنجاب بورڈ کی جماعت نہم اور دہم کے سوالات دستیاب ہیں۔"
+            en="Punjab Board Class 9 and Class 10 have questions so far."
           />
         </li>
         <li>

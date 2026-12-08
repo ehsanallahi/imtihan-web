@@ -1,9 +1,10 @@
 import "katex/dist/katex.min.css";
 
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { Crumbs, MCQS_CRUMB } from "@/components/mcq-chrome";
+import { McqQuiz } from "@/components/mcq-quiz";
 import { BiRich } from "@/components/rich-text";
 import { StoreButton } from "@/components/store-button";
 import { T } from "@/components/t";
@@ -31,7 +32,6 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const LETTERS = ["A", "B", "C", "D"];
 
 export default async function ChapterPage({ params }) {
   const { c, s, ch, prev, next } = lookup(await params);
@@ -55,46 +55,21 @@ export default async function ChapterPage({ params }) {
       </h1>
       <p className="mt-2 text-muted-foreground">
         <T
-          ur={`پنجاب بورڈ کے ${ch.questions.length} MCQs، جواب اور وضاحت کے ساتھ۔ پہلے خود حل کریں، پھر “جواب دیکھیں” دبائیں۔`}
-          en={`${ch.questions.length} Punjab Board MCQs with answers and explanations. Try each one first, then tap “Show answer”.`}
+          ur={`پنجاب بورڈ کے ${ch.questions.length} MCQs، جواب اور وضاحت کے ساتھ۔ کسی آپشن پر ٹیپ کریں، فوراً پتا چلے گا کہ جواب درست ہے یا نہیں، اور کیوں۔`}
+          en={`${ch.questions.length} Punjab Board MCQs with answers and explanations. Tap an option to answer; you will see if it is right and why.`}
         />
       </p>
 
-      <ol className="mt-8 space-y-5">
-        {ch.questions.map((q, i) => (
-          <li key={q.id} className="rounded-3xl border border-border bg-card p-6 shadow-sm">
-            <div className="flex gap-3 text-lg font-semibold text-foreground">
-              <span className="shrink-0 text-primary">{i + 1}.</span>
-              <BiRich value={q.stem} />
-            </div>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {q.options.map((o, j) => (
-                <li key={j} className="flex items-start gap-2 rounded-xl border border-border px-3 py-2">
-                  <span className="font-bold text-muted-foreground">{LETTERS[j]}</span>
-                  <BiRich value={o} />
-                </li>
-              ))}
-            </ul>
-            <details className="group mt-4">
-              <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-xl bg-secondary px-4 py-2 text-sm font-bold text-primary hover:bg-emerald-100 [&::-webkit-details-marker]:hidden">
-                <span className="group-open:hidden"><T ur="جواب دیکھیں" en="Show answer" /></span>
-                <span className="hidden group-open:inline"><T ur="جواب چھپائیں" en="Hide answer" /></span>
-              </summary>
-              <div className="mt-3 rounded-2xl bg-emerald-50 p-4">
-                <p className="flex items-start gap-2 font-bold text-emerald-900">
-                  <CheckCircle2 className="mt-1 size-5 shrink-0 text-emerald-600" />
-                  <span>
-                    {LETTERS[q.correct]}. <BiRich value={q.options[q.correct]} />
-                  </span>
-                </p>
-                <div className="mt-2 text-slate-700">
-                  <BiRich value={q.explanation} />
-                </div>
-              </div>
-            </details>
-          </li>
-        ))}
-      </ol>
+      <McqQuiz
+        questions={ch.questions.map((q) => ({
+          id: q.id,
+          correct: q.correct,
+          stem: <BiRich value={q.stem} />,
+          options: q.options.map((o, j) => <BiRich key={j} value={o} />),
+          answer: <BiRich value={q.options[q.correct]} />,
+          explanation: q.explanation ? <BiRich value={q.explanation} /> : null,
+        }))}
+      />
 
       <section className="mt-10 rounded-3xl bg-emerald-900 px-6 py-8 text-center text-white">
         <h2 className="text-xl font-extrabold">

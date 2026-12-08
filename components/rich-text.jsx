@@ -24,6 +24,8 @@ function toHtml(text) {
         .replace(/\t/g, "\\t")
         .replace(/\r/g, "\\r")
         .replace(/\\t(?=\\text)/g, "")
+        // Degrees were written as a superscript `\triangledown`; show a degree sign.
+        .replace(/\^\s*\\triangledown/g, "^\\circ")
         // and one is missing its closing brace (`\text{ سیکنڈ`).
         .concat("}".repeat(Math.max(0, (raw.match(/(?<!\\)\{/g) || []).length - (raw.match(/(?<!\\)\}/g) || []).length)));
       try {

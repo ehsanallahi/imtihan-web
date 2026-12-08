@@ -4,30 +4,53 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 /**
- * Reveals every [data-reveal] element as it scrolls into view (styles in globals.css).
+ * Reveals every [data-reveal] element once it reaches the screen (styles in globals.css).
  * Mounted once in the layout; re-scans when the page changes.
+ *
+ * It checks positions on scroll instead of using IntersectionObserver alone: when the
+ * page jumps (an anchor link like #faq, the End key, a full-page screenshot tool), an
+ * element can go from below the screen to above it without ever being "visible", and
+ * would then stay hidden. Anything whose top is above the bottom of the screen is shown.
  */
 export function ScrollReveals() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const hidden = document.querySelectorAll("[data-reveal]:not([data-shown])");
-    if (!("IntersectionObserver" in window)) {
+    let hidden = Array.from(document.querySelectorAll("[data-reveal]:not([data-shown])"));
+    let frame = 0;
+
+    function revealAll() {
       hidden.forEach((el) => (el.dataset.shown = "1"));
-      return;
+      hidden = [];
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.dataset.shown = "1";
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px" },
-    );
-    hidden.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    function check() {
+      frame = 0;
+      const line = window.innerHeight * 0.92;
+      hidden = hidden.filter((el) => {
+        if (el.getBoundingClientRect().top >= line) return true;
+        el.dataset.shown = "1";
+        return false;
+      });
+      if (hidden.length === 0) stop();
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(check);
+    }
+
+    function stop() {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("beforeprint", revealAll);
+      if (frame) cancelAnimationFrame(frame);
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("beforeprint", revealAll);
+    check();
+    return stop;
   }, [pathname]);
 
   return null;
